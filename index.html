@@ -662,6 +662,13 @@ Headline: <span class="ph">{headline}</span></pre>
         <a class="btn btn-main" href="slides.html" target="_blank" rel="noopener">Open the slides full screen</a>
       </div>
       <p class="muted" style="margin-top:14px;font-size:.92rem">Use the arrow keys to move between slides, N for speaker notes and F for full screen.</p>
+      <div class="callout" style="margin-top:26px">
+        <p style="font-size:clamp(1.05rem,1.6vw,1.25rem)">A quick note: these are the slides exactly as I presented them on November 19, 2026, when the scoring and the tests were still being added. Since then, every step has been completed: all three Gemma models, the backtests, the factor alphas and every robustness check. The final results are in the report...</p>
+        <div class="cta-row" style="margin-top:14px">
+          <button class="btn btn-main" type="button" data-goto="report">Read the final report</button>
+          <button class="btn btn-ghost" type="button" id="toResults">See the final results</button>
+        </div>
+      </div>
     </div>
   </div>
 </div>
@@ -757,6 +764,9 @@ Headline: <span class="ph">{headline}</span></pre>
     });
   });
   document.querySelectorAll('[data-goto]').forEach(goButton => goButton.addEventListener('click', () => openTab(goButton.dataset.goto)));
+  // So, this one opens the Overview and then scrolls to the results section
+  const resultsButton = document.getElementById('toResults');
+  if(resultsButton) resultsButton.addEventListener('click', () => { openTab('overview'); setTimeout(() => document.getElementById('results').scrollIntoView({behavior:'smooth', block:'start'}), 120); });
   document.getElementById('logoLink').addEventListener('click', evt => { evt.preventDefault(); openTab('overview'); });
   window.addEventListener('hashchange', () => { const hashName = location.hash.slice(1); if(tabNames.includes(hashName)) openTab(hashName); });
   const startName = location.hash.slice(1);
