@@ -419,7 +419,7 @@ footer a{color:var(--text)}
       </div>
       <div class="callout">
         <p>"In my opinion, the paper's edge didn't vanish, it moved. It moved into the overnight gap and into the days before a headline can be traded, which is exactly where an investor reading headlines can't reach it..."</p>
-        <span>Anay Abhijit Joshi, on what the results mean</span>
+        <span><strong>Anay Abhijit Joshi</strong>, on what the results mean</span>
       </div>
     </section>
 
@@ -465,7 +465,7 @@ footer a{color:var(--text)}
       </div>
       <div class="callout">
         <p>"Honestly, the hardest part wasn't the model. It was building a dataset where every headline only counts from the moment a real investor could have traded on it."</p>
-        <span>Anay Abhijit Joshi, on building the data pipeline</span>
+        <span><strong>Anay Abhijit Joshi</strong>, on building the data pipeline</span>
       </div>
     </section>
 
@@ -638,7 +638,7 @@ Headline: <span class="ph">{headline}</span></pre>
     <section aria-labelledby="h-team">
       <div class="sec-intro">
         <div><div class="kicker">Group 5</div><h2 id="h-team">The team</h2></div>
-        <p>Seven of us, one question.</p>
+        <p>Seven of us, one question. Listed alphabetically by first name.</p>
       </div>
       <div class="team" id="teamGrid"></div>
     </section>
@@ -703,7 +703,7 @@ Headline: <span class="ph">{headline}</span></pre>
   <div class="wrap">
     <div class="credit">
       <div>
-        <p class="dev-line">Developed and Designed by <span>Anay A. Joshi</span></p>
+        <p class="dev-line">Developed and Designed by <span><strong>Anay Abhijit Joshi</strong></span></p>
         <p>MS in Quantitative and Computational Finance, Georgia Tech</p>
         <div class="credit-links">
           <a class="gh-link" href="https://github.com/anay-a-joshi" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>@anay-a-joshi</a>
@@ -762,9 +762,9 @@ Headline: <span class="ph">{headline}</span></pre>
   openTab(tabNames.includes(startName) ? startName : 'overview');
 })();
 
-// let's do now the team list: me first, then everyone else by last name
+// let's do now the team list: alphabetical by first name, with my name in bold
 (function(){
-  const groupFive = ['Anay Abhijit Joshi','Eriore Adeoluwa','Immanuella Akumabor','Himanshu Bhatt','Dikshita Chalke','Adeola H Fasola','Qianye Lin'];
+  const groupFive = ['Adeola H. Fasola','Anay Abhijit Joshi','Dikshita Chalke','Eriore Adeoluwa','Himanshu Bhatt','Immanuella Akumabor','Qianye Lin'];
   const memberRoles = {'Anay Abhijit Joshi':'Built the data pipeline, model scoring, analysis, report and website'};
   const teamGrid = document.getElementById('teamGrid');
   groupFive.forEach(fullName => {
@@ -773,7 +773,8 @@ Headline: <span class="ph">{headline}</span></pre>
     const memberCard = document.createElement('div');
     memberCard.className = 'member';
     const roleLine = memberRoles[fullName] ? '<small>' + memberRoles[fullName] + '</small>' : '';
-    memberCard.innerHTML = '<span class="avatar" aria-hidden="true">' + initials + '</span><span>' + fullName + roleLine + '</span>';
+    const shownName = fullName === 'Anay Abhijit Joshi' ? '<strong>' + fullName + '</strong>' : fullName;
+    memberCard.innerHTML = '<span class="avatar" aria-hidden="true">' + initials + '</span><span>' + shownName + roleLine + '</span>';
     teamGrid.appendChild(memberCard);
   });
 })();
