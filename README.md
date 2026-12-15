@@ -41,12 +41,14 @@ In my opinion, that decline was the most interesting part of the paper. So, inst
 
 ### Hypotheses
 
-| Hypothesis | Verdict |
-|---|---|
-| **H1.** The edge decayed after publication | ✅ Supported |
-| **H2.** Bigger models produce a better signal | ❌ Not supported |
-| **H3.** What's left lives in small, illiquid stocks | ❌ Not supported |
-| **H4.** The returns come from cash flow news | ❌ Not supported |
+| Hypothesis | Verdict | What it means |
+|---|---|---|
+| **H1.** The edge decayed after publication | ✅ Supported | The market learned from the paper, and the decay the authors documented kept going |
+| **H2.** Bigger models produce a better signal | ❌ Not supported | Once the news is already in the price, a bigger model has nothing left to find |
+| **H3.** What's left lives in small, illiquid stocks | ❌ Not supported | The edge isn't hiding where trading is hardest, so limits to arbitrage don't rescue it |
+| **H4.** The returns come from cash flow news | ❌ Not supported | Cash flow news is priced before the headline can be traded; what's left is short-lived price pressure |
+
+Together, the four answers tell one story, not four failures: the strategy stopped working because the market now prices headline news before anyone reading headlines can act on it. That's exactly what an efficient market should do once a profitable method is published and cheap to copy...
 
 ---
 
