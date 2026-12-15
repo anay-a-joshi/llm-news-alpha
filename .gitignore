@@ -1,10 +1,17 @@
-# So, raw data and the venv stay off GitHub (they are large and rebuildable)
+# So, raw data, the venv and course files stay off GitHub (large, rebuildable, or not ours to share)
 newsenv/
 *.csv
+!analysis/results/tables/*.csv
 alpaca_news_output/
 price_data_output/
 fnspid_output/
 factor_data_output/
+analysis/results/edgar_cache/
+analysis/results/*.csv
+Lopez-LiraTang2024.pdf
+MGT6078_ProjectGuideline.pdf
+*.zip
 .env
 .DS_Store
 __pycache__/
+*.pyc

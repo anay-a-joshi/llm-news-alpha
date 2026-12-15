@@ -1,0 +1,7 @@
+pair,agreement,headlines
+Gemma 3 1B vs Gemma 3 4B,0.5831715949309282,17518
+Gemma 3 1B vs Gemma 3 12B,0.6746483088895541,3341
+Gemma 3 1B vs Loughran-McDonald,0.2531835957084127,19946
+Gemma 3 4B vs Gemma 3 12B,0.6324453756360371,3341
+Gemma 3 4B vs Loughran-McDonald,0.23353122502568788,17518
+Gemma 3 12B vs Loughran-McDonald,0.35318766836276566,3341

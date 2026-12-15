@@ -184,6 +184,8 @@ td{color:#c3cbe6}
 
 /* ---------- Terminal shots ---------- */
 .shots{display:grid;gap:22px}
+.shots.two{grid-template-columns:repeat(2,1fr)}
+@media (max-width:860px){.shots.two{grid-template-columns:1fr}}
 .shot{margin:0;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
 .shot-bar{display:flex;gap:7px;padding:12px 16px;background:#141a2c;border-bottom:1px solid var(--line)}
 .shot-bar i{width:11px;height:11px;border-radius:50%;background:#ff5f57}
@@ -351,16 +353,18 @@ footer a{color:var(--text)}
     <div class="hero">
       <div>
         <div class="kicker">MGT 6078 Final Project, Fall 2026</div>
-        <h1>Can ChatGPT still beat the market?<span class="line2">We're testing it.</span></h1>
-        <p class="hero-sub">So, in 2023 two finance professors showed that just asking GPT-4 "is this headline good or bad for the stock?" predicted next-day returns. In my opinion, the more interesting question is what happened after everyone read that paper and started using LLMs too. That's what we're finding out.</p>
+        <h1>Can ChatGPT still beat the market?<span class="line2">I tested it.</span></h1>
+        <p class="hero-sub">So, in 2023 two finance professors showed that just asking GPT-4 "is this headline good or bad for the stock?" predicted next-day returns. In my opinion, the more interesting question was what happened after everyone read that paper and started using LLMs too. I scored 2026 headlines with three sizes of Gemma 3 on my laptop, and the answer is: the edge is mostly gone...</p>
         <ul class="chips">
           <li><b>Paper</b> Lopez-Lira &amp; Tang (2024)</li>
           <li><b>Data budget</b> $0</li>
+          <li><b>Verdict</b> the edge is gone</li>
           <li><b>Report</b> Dec 15, 2026</li>
         </ul>
         <div class="cta-row">
-          <button class="btn btn-main" type="button" data-goto="slides">View our slides</button>
-          <a class="btn btn-ghost" href="#models">See the models</a>
+          <button class="btn btn-main" type="button" data-goto="report">Read the final report</button>
+          <a class="btn btn-ghost" href="#results">See the results</a>
+          <button class="btn btn-ghost" type="button" data-goto="slides">View our slides</button>
           <a class="btn btn-ghost" href="https://github.com/anay-a-joshi/llm-news-alpha" target="_blank" rel="noopener">View the code on GitHub</a>
         </div>
       </div>
@@ -386,6 +390,36 @@ footer a{color:var(--text)}
   </div>
 
   <div class="wrap">
+    <!-- Results -->
+    <section id="results" aria-labelledby="h-results">
+      <div class="sec-intro">
+        <div><div class="kicker">What we found</div><h2 id="h-results">So, can it still beat the market? Not really.</h2></div>
+        <p>I scored 19,946 headlines from April to November 2026 on 3,671 firms, traded them exactly the way the paper did, and ran every robustness check in our guideline. Honestly, the result surprised me: the famous edge has almost completely disappeared...</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="big c-cyan">2.78 bps</div><p>Daily long-short return of our main signal (Gemma 3 4B), t = 0.51. The paper earned 38 bps.</p></div>
+        <div class="stat"><div class="big c-pink">0.65</div><p>Annualized Sharpe ratio, down from 3.28 in the paper and 2.33 in its last year, 2023.</p></div>
+        <div class="stat"><div class="big c-violet">93%</div><p>Share of the good-news move that happens overnight, before anyone can trade.</p></div>
+        <div class="stat"><div class="big c-green">0.70 bps</div><p>One-way trading cost that wipes out the main signal. Real costs are several times higher.</p></div>
+      </div>
+      <div class="ext-grid" style="margin-top:22px">
+        <div class="ext" style="--accent:var(--cyan)"><h3>H1, the edge decayed: supported</h3><p>The Sharpe ratio went 6.54 (late 2021), 3.68 (2022), 2.33 (2023), and 0.65 in 2026. That's exactly what McLean and Pontiff predict for a published anomaly, only faster.</p></div>
+        <div class="ext" style="--accent:var(--green)"><h3>H2, bigger is better: not supported</h3><p>On the same 3,322 positions, Gemma 3 1B, 4B and 12B have Sharpe ratios of 0.46, 0.53 and -0.51. In 2026 even a capable model finds nothing left to exploit.</p></div>
+        <div class="ext" style="--accent:var(--violet)"><h3>H3, it hides in illiquid stocks: not supported</h3><p>The least liquid third actually loses money (Sharpe -1.49). The edge isn't hiding where trading is hardest.</p></div>
+        <div class="ext" style="--accent:var(--pink)"><h3>H4, it's cash flow news: not supported</h3><p>No score predicts the next earnings surprise from SEC EDGAR, and the return spread reverses after the trade day.</p></div>
+      </div>
+      <div class="shots two" style="margin-top:22px">
+        <figure class="shot"><div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i></div><button type="button" data-zoom="assets/img/results/fig3_cumulative_long_short.png" aria-label="Enlarge the cumulative returns chart"><img class="whole" src="assets/img/results/fig3_cumulative_long_short.png" alt="Cumulative long-short returns in 2026 for Gemma 3 1B, 4B, 12B and the Loughran-McDonald word list." loading="lazy"></button><figcaption><b>Cumulative long-short return, before costs</b>The 1B model and the simple word list look best on paper, but both break even at trading costs of only 2.9 and 4.2 bps per trade.</figcaption></figure>
+        <figure class="shot"><div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i></div><button type="button" data-zoom="assets/img/results/fig4_sharpe_by_model.png" aria-label="Enlarge the Sharpe ratio by model chart"><img class="whole" src="assets/img/results/fig4_sharpe_by_model.png" alt="Sharpe ratio by model on identical headlines, compared with the paper's GPT-4 Sharpe ratio of 3.28." loading="lazy"></button><figcaption><b>Same headlines, three model sizes</b>None of them comes close to the paper's 3.28, and the largest model does worst.</figcaption></figure>
+        <figure class="shot"><div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i></div><button type="button" data-zoom="assets/img/results/fig8_overnight_gap.png" aria-label="Enlarge the overnight gap chart"><img class="whole" src="assets/img/results/fig8_overnight_gap.png" alt="Overnight gap versus open-to-close return for good and bad news released before the open." loading="lazy"></button><figcaption><b>Where the money went</b>Good news is priced in the overnight gap (30 bps) and only 2.4 bps is left after the open. Same lesson as the Anthropic IPO case in our slides.</figcaption></figure>
+        <figure class="shot"><div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i></div><button type="button" data-zoom="assets/img/results/fig5_event_path.png" aria-label="Enlarge the event-time chart"><img class="whole" src="assets/img/results/fig5_event_path.png" alt="Good-minus-bad news return spread from three days before to ten days after the trade day." loading="lazy"></button><figcaption><b>The market moves first</b>Good-news stocks beat bad-news stocks by 69 bps in the three days before the trade, then the spread reverses. Often the model is reading old news.</figcaption></figure>
+      </div>
+      <div class="callout">
+        <p>"In my opinion, the paper's edge didn't vanish, it moved. It moved into the overnight gap and into the days before a headline can be traded, which is exactly where an investor reading headlines can't reach it..."</p>
+        <span>Anay Abhijit Joshi, on what the results mean</span>
+      </div>
+    </section>
+
     <!-- What the paper found -->
     <section aria-labelledby="h-paper">
       <div class="sec-intro">
@@ -417,18 +451,18 @@ footer a{color:var(--text)}
     <!-- What we add -->
     <section aria-labelledby="h-add">
       <div class="sec-intro">
-        <div><div class="kicker">Our contribution</div><h2 id="h-add">What we're adding</h2></div>
-        <p>We didn't want to just re-run the paper. Each extension below answers a question the authors left open, and each one ties back to their own theory.</p>
+        <div><div class="kicker">Our contribution</div><h2 id="h-add">What I added</h2></div>
+        <p>I didn't want to just re-run the paper. Each extension below answers a question the authors left open, and each one ties back to their own theory.</p>
       </div>
       <div class="ext-grid">
-        <div class="ext" style="--accent:var(--cyan)"><h3>A fresh test, after publication</h3><p>We score 2026 headlines the paper never saw, using models trained before that news existed. If the market learned from the paper, the alpha should be smaller now.</p><span class="tests">tests Theorem 2: market efficiency</span></div>
-        <div class="ext" style="--accent:var(--green)"><h3>A clean model-size ladder</h3><p>The paper compares models from different companies. We use one family, Gemma 3, at 1B, 4B and 12B parameters, so the only thing that changes is size.</p><span class="tests">tests Theorem 1: the size threshold</span></div>
-        <div class="ext" style="--accent:var(--violet)"><h3>Signal decay and real costs</h3><p>How fast does the signal die, and can you actually trade it? We measure the information coefficient at each horizon and solve for the break-even trading cost.</p><span class="tests">turns a backtest into a trading question</span></div>
-        <div class="ext" style="--accent:var(--pink)"><h3>Risk, or real information?</h3><p>We check whether the alpha survives FF3, FF5 and q-factors plus momentum and reversal, split the sample at ChatGPT's launch, and test whether the score predicts the next earnings surprise.</p><span class="tests">every robustness check in our guideline</span></div>
+        <div class="ext" style="--accent:var(--cyan)"><h3>A fresh test, after publication</h3><p>I scored 2026 headlines the paper never saw, using models trained before that news existed. The market did learn: the alpha is much smaller now.</p><span class="tests">tests Theorem 2: market efficiency</span></div>
+        <div class="ext" style="--accent:var(--green)"><h3>A clean model-size ladder</h3><p>The paper compares models from different companies. I used one family, Gemma 3, at 1B, 4B and 12B parameters, on identical headlines, so the only thing that changes is size.</p><span class="tests">tests Theorem 1: the size threshold</span></div>
+        <div class="ext" style="--accent:var(--violet)"><h3>Signal decay and real costs</h3><p>How fast does the signal die, and can you actually trade it? I measured the spread and information coefficient from 3 days before to 10 days after the trade, and solved for the break-even trading cost.</p><span class="tests">turns a backtest into a trading question</span></div>
+        <div class="ext" style="--accent:var(--pink)"><h3>Risk, or real information?</h3><p>I checked CAPM, FF3, FF5, momentum and reversal alphas, split the sample by time, market stress, news timing and liquidity, compared daily and weekly trading, and tested whether the score predicts the next earnings surprise (SEC EDGAR).</p><span class="tests">every robustness check in our guideline</span></div>
       </div>
       <div class="callout">
         <p>"Honestly, the hardest part wasn't the model. It was building a dataset where every headline only counts from the moment a real investor could have traded on it."</p>
-        <span>Anay A. Joshi, on building the data pipeline</span>
+        <span>Anay Abhijit Joshi, on building the data pipeline</span>
       </div>
     </section>
 
@@ -436,72 +470,51 @@ footer a{color:var(--text)}
     <!-- Models -->
     <section id="models" aria-labelledby="h-models">
       <div class="sec-intro">
-        <div><div class="kicker">The modeling plan</div><h2 id="h-models">The models, and why I picked each one</h2></div>
+        <div><div class="kicker">The models we ran</div><h2 id="h-models">The models, and why I picked each one</h2></div>
         <p>So, a fancy model alone doesn't impress anyone in quant finance. What matters is a clean question, honest baselines and strict out-of-sample testing. Every model here has one job, and each one is there because it answers something the others can't.</p>
       </div>
 
       <div class="stack" aria-label="Model stack, from text to tested alpha">
-        <div class="layer" style="--accent:var(--cyan)"><span class="step">Layer 1</span><h3>Read the headline</h3><p>Zero-shot LLMs score every headline with the paper's exact prompt.</p></div>
-        <div class="layer" style="--accent:var(--green)"><span class="step">Layer 2</span><h3>Benchmark the reader</h3><p>FinBERT and a finance dictionary show what "old" sentiment tools already capture.</p></div>
-        <div class="layer" style="--accent:var(--violet)"><span class="step">Layer 3</span><h3>Learn from the market</h3><p>Ridge, LightGBM and a deep network turn text features into return forecasts.</p></div>
-        <div class="layer" style="--accent:var(--pink)"><span class="step">Layer 4</span><h3>Explain and stress-test</h3><p>Topic models, SHAP values and factor regressions show why it works, or doesn't.</p></div>
+        <div class="layer" style="--accent:var(--cyan)"><span class="step">Layer 1</span><h3>Read the headline</h3><p>Gemma 3 at three sizes scores every headline with the paper's exact prompt.</p></div>
+        <div class="layer" style="--accent:var(--green)"><span class="step">Layer 2</span><h3>Benchmark the reader</h3><p>The Loughran-McDonald finance dictionary shows what "old" sentiment tools already capture.</p></div>
+        <div class="layer" style="--accent:var(--violet)"><span class="step">Layer 3</span><h3>Learn from the market</h3><p>Elastic Net, LightGBM and an NN3 network turn scores and firm traits into return forecasts.</p></div>
+        <div class="layer" style="--accent:var(--pink)"><span class="step">Layer 4</span><h3>Explain and stress-test</h3><p>SHAP values, factor regressions, Fama-MacBeth and an earnings test show why it works, or doesn't.</p></div>
       </div>
 
       <div class="model-grid">
         <article class="model wide" style="--accent:var(--cyan)">
           <div class="model-head"><h3>Gemma 3 at 1B, 4B and 12B parameters</h3><span class="mtype">Large language model, zero-shot</span></div>
-          <p class="role">The main signal. Each size reads every headline with the paper's prompt and answers YES, NO or UNKNOWN, plus a one-line reason.</p>
-          <div class="why"><b>Why it's the best choice</b><p>In my opinion, this is the cleanest way to test the paper's size threshold (Theorem 1). The paper compares models from different companies with different training data, so you can't tell whether size or data made the difference. Gemma 3 gives three sizes from one family, one recipe and one training cut-off, so the only thing that changes is size. It's open-weights and runs free on a Colab GPU, and since it was released in early 2025, it has never seen our 2026 headlines, which means no look-ahead bias.</p></div>
-          <dl class="specs"><dt>Settings</dt><dd>temperature 0, paper's prompt word for word</dd><dt>Output</dt><dd>score in {+1, 0, -1} + reason text</dd><dt>Runs on</dt><dd>Google Colab GPU, scores saved once</dd><dt>Tests</dt><dd>size threshold, 2026 decay</dd></dl>
-        </article>
-
-        <article class="model" style="--accent:var(--cyan)">
-          <div class="model-head"><h3>Confidence-weighted LLM score</h3><span class="mtype">Probability signal</span></div>
-          <p class="role">Instead of only reading the word YES or NO, I read the model's probability of each answer from its token log-probabilities.</p>
-          <div class="why"><b>Why it's better than a plain label</b><p>A plain +1/0/-1 throws away how sure the model is. A score like P(YES) minus P(NO) is continuous, so I can rank stocks into quintiles, weight positions by conviction and measure a proper information coefficient. The paper only used the answer word itself.</p></div>
-          <dl class="specs"><dt>Output</dt><dd>score in [-1, +1]</dd><dt>Enables</dt><dd>quintile sorts, IC, Rank IC</dd></dl>
+          <p class="role">The main signal. Each size reads the headline with the paper's prompt and answers YES, NO or UNKNOWN in the first line.</p>
+          <div class="why"><b>Why it's the best choice</b><p>In my opinion, this is the cleanest way to test the paper's size threshold (Theorem 1). The paper compares models from different companies with different training data, so you can't tell whether size or data made the difference. Gemma 3 gives three sizes from one family, one recipe and one training cut-off, so the only thing that changes is size. It's open-weights and runs free on my Mac with Ollama, and since it was released in early 2025, it has never seen our 2026 headlines, which means no look-ahead bias.</p></div>
+          <dl class="specs"><dt>Settings</dt><dd>temperature 0, paper's prompt word for word</dd><dt>Scored</dt><dd>1B: 20,000, 4B: 17,565, 12B: 3,347 headlines</dd><dt>Runs on</dt><dd>MacBook Pro, Ollama, 4 requests in parallel</dd><dt>Speed</dt><dd>about 800, 235 and 75 headlines a minute</dd></dl>
         </article>
 
         <article class="model" style="--accent:var(--green)">
-          <div class="model-head"><h3>FinBERT and Loughran-McDonald</h3><span class="mtype">Baselines</span></div>
-          <p class="role">FinBERT is a BERT model fine-tuned on financial text. Loughran-McDonald is the classic finance word list, which just counts positive and negative words.</p>
-          <div class="why"><b>Why these baselines matter</b><p>Honestly, an LLM result means nothing without a fair baseline. If Gemma's score still predicts returns after controlling for FinBERT and the dictionary, the LLM is adding real understanding of the news, not just repackaging sentiment the market already prices.</p></div>
-          <dl class="specs"><dt>Role</dt><dd>horse race in the regressions</dd><dt>Source</dt><dd>both free and open</dd></dl>
+          <div class="model-head"><h3>Loughran-McDonald word list</h3><span class="mtype">Baseline</span></div>
+          <p class="role">The classic finance dictionary. It just counts positive and negative finance words in each headline.</p>
+          <div class="why"><b>Why this baseline matters</b><p>Honestly, an LLM result means nothing without a fair baseline. The surprise: on raw returns the word list did as well as any Gemma model, even though it finds no finance words in about 4 out of 5 headlines.</p></div>
+          <dl class="specs"><dt>Role</dt><dd>horse race in the regressions</dd><dt>Result</dt><dd>16.9 bps a day, t = 1.91</dd></dl>
         </article>
 
         <article class="model" style="--accent:var(--violet)">
           <div class="model-head"><h3>Elastic Net (Ridge + Lasso)</h3><span class="mtype">Regularized linear</span></div>
-          <p class="role">Predicts next-day returns from the LLM scores plus firm controls: size, volatility, momentum, liquidity and news type.</p>
-          <div class="why"><b>Why start here</b><p>So, it's the honest first model. The penalty stops it from overfitting noisy daily returns, the coefficients are easy to read, and Gu, Kelly and Xiu (2020) use it as the standard benchmark for machine learning in asset pricing. If a complex model can't beat this, it doesn't deserve to be in the report.</p></div>
-          <dl class="specs"><dt>Tuning</dt><dd>alpha, l1_ratio on validation years</dd><dt>Reads like</dt><dd>a regression table</dd></dl>
+          <p class="role">Predicts each position's return from the news scores plus firm traits: size, price, past returns, news timing and the prior day's VIX.</p>
+          <div class="why"><b>Why start here</b><p>So, it's the honest first model. The penalty stops it from overfitting noisy daily returns, and Gu, Kelly and Xiu (2020) use it as the standard benchmark for machine learning in asset pricing.</p></div>
+          <dl class="specs"><dt>Tuning</dt><dd>cross-validated alpha and l1 ratio</dd><dt>Result</dt><dd>OOS R&sup2; 0.135%, no trading edge</dd></dl>
         </article>
 
         <article class="model" style="--accent:var(--violet)">
           <div class="model-head"><h3>LightGBM</h3><span class="mtype">Gradient-boosted trees</span></div>
           <p class="role">The same forecasting job, but able to learn interactions, like "bad news hits small, illiquid stocks harder".</p>
-          <div class="why"><b>Why it's the strongest tabular model</b><p>The paper's own theory says predictability depends on firm size, liquidity and news direction together, and trees capture those interactions automatically. LightGBM is fast on a million rows, handles missing values, and is one of the most widely used tools in industry for tabular signals. SHAP values then show exactly which features drive each forecast.</p></div>
-          <dl class="specs"><dt>Tuning</dt><dd>depth, leaves, learning rate, early stopping</dd><dt>Explained by</dt><dd>SHAP values</dd></dl>
+          <div class="why"><b>Why it's the strongest tabular model</b><p>The paper's theory says predictability depends on size, liquidity and news direction together, and trees capture that automatically. Its SHAP values showed the trees mostly learned market conditions (VIX) rather than news.</p></div>
+          <dl class="specs"><dt>Setup</dt><dd>300 trees, 15 leaves, walk-forward</dd><dt>Explained by</dt><dd>SHAP values</dd></dl>
         </article>
 
-        <article class="model" style="--accent:var(--pink)">
+        <article class="model wide" style="--accent:var(--pink)">
           <div class="model-head"><h3>Deep feed-forward network (NN3)</h3><span class="mtype">Deep learning</span></div>
-          <p class="role">A three-hidden-layer neural network (32, 16, 8 neurons) that takes the LLM scores, the headline's text embedding and firm characteristics, and outputs an expected return.</p>
-          <div class="why"><b>Why this architecture</b><p>In my opinion, it's the best-tested deep learning setup in empirical finance. Gu, Kelly and Xiu (2020) found shallow networks like NN3 beat deeper ones for return prediction, because daily returns are mostly noise. I'll train an ensemble of networks with batch normalization, dropout and early stopping, then average them, since that's how you get stable forecasts from neural nets on financial data.</p></div>
-          <dl class="specs"><dt>Inputs</dt><dd>LLM scores + 384-d embedding + firm traits</dd><dt>Training</dt><dd>Adam, Huber loss, ensemble of 5</dd><dt>Framework</dt><dd>PyTorch on Colab</dd></dl>
-        </article>
-
-        <article class="model" style="--accent:var(--pink)">
-          <div class="model-head"><h3>Sentence embeddings (MiniLM)</h3><span class="mtype">Transformer encoder</span></div>
-          <p class="role">Turns each headline into a 384-number vector that captures its meaning, which feeds the deep network and the topic model.</p>
-          <div class="why"><b>Why embeddings</b><p>A YES/NO label is one number. An embedding keeps the whole meaning of the headline, so the network can learn patterns the prompt never asked about. It's the same encoder the paper used for topic modeling, so our results stay comparable.</p></div>
-          <dl class="specs"><dt>Model</dt><dd>all-MiniLM-L6-v2</dd><dt>Size</dt><dd>384 dimensions, fast on CPU</dd></dl>
-        </article>
-
-        <article class="model wide" style="--accent:var(--green)">
-          <div class="model-head"><h3>BERTopic + surrogate regression</h3><span class="mtype">Interpretability</span></div>
-          <p class="role">Groups headlines into topics like buybacks, insider buying, convertible notes or reverse splits, then regresses each model's accuracy on those topics.</p>
-          <div class="why"><b>Why it's the right way to open the black box</b><p>This is the paper's own interpretability method, so I can compare directly: did GPT-4's blind spots (it overrated convertible note offerings, for example) carry over to Gemma? And does a bigger Gemma fix them? It turns "the model works" into "the model works on these kinds of news, for these reasons", which is the part a portfolio manager actually cares about.</p></div>
-          <dl class="specs"><dt>Pipeline</dt><dd>MiniLM, UMAP, HDBSCAN, linear surrogate</dd><dt>Answers</dt><dd>where the LLM is right, and where it isn't</dd></dl>
+          <p class="role">A three-hidden-layer neural network (32, 16, 8 neurons) that takes the news scores and firm characteristics and outputs an expected return.</p>
+          <div class="why"><b>Why this architecture</b><p>In my opinion, it's the best-tested deep learning setup in empirical finance. Gu, Kelly and Xiu (2020) found shallow networks like NN3 beat deeper ones for return prediction, because daily returns are mostly noise. I trained an ensemble of five networks with early stopping and averaged them. It was the only model with a positive top-minus-bottom portfolio (Sharpe 2.58, t = 1.91), which is still only marginal.</p></div>
+          <dl class="specs"><dt>Inputs</dt><dd>news scores + 7 firm and market traits</dd><dt>Training</dt><dd>Adam, early stopping, ensemble of 5</dd><dt>Testing</dt><dd>each month predicted from earlier months only</dd></dl>
         </article>
       </div>
 
@@ -509,40 +522,38 @@ footer a{color:var(--text)}
         <div class="proto-card">
           <h3>Strict out-of-sample testing</h3>
           <ul>
-            <li>Walk-forward windows that only move forward in time, never random splits</li>
-            <li>A gap between training and testing days, so overlapping returns can't leak</li>
-            <li>Hyperparameters tuned on validation periods only</li>
+            <li>Walk-forward by month, never random splits</li>
+            <li>The main signal fixed before looking at any returns</li>
+            <li>Every model compared on identical headlines</li>
           </ul>
         </div>
         <div class="proto-card">
           <h3>How I score the models</h3>
           <ul>
-            <li>Out-of-sample R² and information coefficient</li>
             <li>Long-short Sharpe ratio, before and after trading costs</li>
-            <li>Alpha against CAPM, FF3, FF5 and q-factors</li>
+            <li>Newey-West t-statistics and Fama-MacBeth regressions</li>
+            <li>Alpha against CAPM, FF3, FF5, momentum and reversal</li>
           </ul>
         </div>
         <div class="proto-card">
           <h3>No look-ahead, anywhere</h3>
           <ul>
-            <li>Every headline timestamped to its first publication</li>
+            <li>Every headline traded at the first price after it was public</li>
             <li>Gemma never saw our 2026 news in training</li>
-            <li>Firm names masked in the 2021 to 2023 replication</li>
+            <li>VIX and liquidity splits use the previous day only</li>
           </ul>
         </div>
       </div>
 
       <div class="tbl" style="margin-top:22px"><div class="tbl-scroll">
         <table class="mtable">
-          <thead><tr><th>Model</th><th>Type</th><th>Job in the project</th><th>The question it answers</th></tr></thead>
+          <thead><tr><th>Model</th><th>Type</th><th>Job in the project</th><th>What we found</th></tr></thead>
           <tbody>
-            <tr><td>Gemma 3 (1B, 4B, 12B)</td><td>LLM, zero-shot</td><td>Main trading signal</td><td>Does a bigger model predict better, holding data fixed?</td></tr>
-            <tr><td>LLM probability score</td><td>Probability signal</td><td>Ranking and conviction</td><td>How much does model confidence add?</td></tr>
-            <tr><td>FinBERT, Loughran-McDonald</td><td>Baselines</td><td>Horse race</td><td>Is the LLM better than classic sentiment?</td></tr>
-            <tr><td>Elastic Net</td><td>Regularized linear</td><td>Benchmark forecaster</td><td>What does a simple, honest model get?</td></tr>
-            <tr><td>LightGBM</td><td>Gradient-boosted trees</td><td>Nonlinear forecaster</td><td>Do size and liquidity change how news is priced?</td></tr>
-            <tr><td>NN3 ensemble</td><td>Deep learning</td><td>Text + firm forecaster</td><td>Does the full meaning of the headline add more?</td></tr>
-            <tr><td>BERTopic + surrogate</td><td>Interpretability</td><td>Explain the wins and misses</td><td>Which kinds of news does the LLM get right?</td></tr>
+            <tr><td>Gemma 3 (1B, 4B, 12B)</td><td>LLM, zero-shot</td><td>Main trading signal</td><td>4B: 2.78 bps a day, t = 0.51; bigger is not better</td></tr>
+            <tr><td>Loughran-McDonald</td><td>Baseline</td><td>Horse race</td><td>As good as the LLMs on raw returns</td></tr>
+            <tr><td>Elastic Net</td><td>Regularized linear</td><td>Benchmark forecaster</td><td>OOS R&sup2; near zero, no edge</td></tr>
+            <tr><td>LightGBM</td><td>Gradient-boosted trees</td><td>Nonlinear forecaster</td><td>Learned VIX, not news (SHAP)</td></tr>
+            <tr><td>NN3 ensemble</td><td>Deep learning</td><td>Nonlinear forecaster</td><td>Sharpe 2.58, only marginal (t = 1.91)</td></tr>
           </tbody>
         </table>
       </div></div>
@@ -551,16 +562,16 @@ footer a{color:var(--text)}
     <!-- Pipeline -->
     <section id="plan" aria-labelledby="h-plan">
       <div class="sec-intro">
-        <div><div class="kicker">Where we are</div><h2 id="h-plan">The pipeline</h2></div>
-        <p>Every step saves a file the next step reads, so any number in our report can be rebuilt from scratch. Status as of November 19, 2026.</p>
+        <div><div class="kicker">How we did it</div><h2 id="h-plan">The pipeline</h2></div>
+        <p>Every step saves a file the next step reads, so any number in our report can be rebuilt from scratch with one command per stage. Status as of December 15, 2026: everything is done.</p>
       </div>
       <div class="pipe">
-        <div class="pnode done"><div class="ball">1</div><h3>Factors</h3><p>FF3, FF5, momentum, reversal, q5, VIX</p><span class="when">done</span></div>
-        <div class="pnode run"><div class="ball">2</div><h3>News</h3><p>2026 done (289,217 headlines); 2021 to 2023 next</p><span class="when">in progress</span></div>
-        <div class="pnode run"><div class="ball">3</div><h3>Prices</h3><p>2026 done (6,030 tickers, 1M+ stock-days); 2021 to 2023 next</p><span class="when">in progress</span></div>
-        <div class="pnode plan"><div class="ball">4</div><h3>LLM scoring</h3><p>Gemma 3 1B, 4B, 12B on Colab</p><span class="when">week of Nov 23</span></div>
-        <div class="pnode plan"><div class="ball">5</div><h3>Backtest</h3><p>Portfolios, regressions, IC, alphas, costs</p><span class="when">by Dec 1</span></div>
-        <div class="pnode plan"><div class="ball">6</div><h3>Report</h3><p>Robustness checks and write-up</p><span class="when">Dec 15</span></div>
+        <div class="pnode done"><div class="ball">1</div><h3>Data</h3><p>289,217 headlines, 6,030 stocks, factors, VIX</p><span class="when">done</span></div>
+        <div class="pnode done"><div class="ball">2</div><h3>Sample</h3><p>Paper's filters: 177,537 tradable headlines</p><span class="when">done</span></div>
+        <div class="pnode done"><div class="ball">3</div><h3>LLM scoring</h3><p>Gemma 3 1B, 4B, 12B on my Mac</p><span class="when">done</span></div>
+        <div class="pnode done"><div class="ball">4</div><h3>Backtest</h3><p>Portfolios, Fama-MacBeth, alphas, costs</p><span class="when">done</span></div>
+        <div class="pnode done"><div class="ball">5</div><h3>Robustness</h3><p>Subsamples, earnings, weekly, ML</p><span class="when">done</span></div>
+        <div class="pnode done"><div class="ball">6</div><h3>Report</h3><p>Final report with full code</p><span class="when">Dec 15</span></div>
       </div>
     </section>
 
@@ -568,20 +579,20 @@ footer a{color:var(--text)}
     <section aria-labelledby="h-data">
       <div class="sec-intro">
         <div><div class="kicker">Built for $0</div><h2 id="h-data">Our data</h2></div>
-        <p>In my opinion, a project like this should be reproducible by anyone, so we only used free sources. All the download scripts are on <a href="https://github.com/anay-a-joshi/llm-news-alpha" target="_blank" rel="noopener">GitHub</a>.</p>
+        <p>In my opinion, a project like this should be reproducible by anyone, so I only used free sources. All the download scripts are on <a href="https://github.com/anay-a-joshi/llm-news-alpha" target="_blank" rel="noopener">GitHub</a>.</p>
       </div>
       <div class="tbl"><div class="tbl-scroll">
         <table>
           <thead><tr><th>Dataset</th><th>Source</th><th>Coverage</th><th>What it's for</th><th>Status</th></tr></thead>
           <tbody>
             <tr><td>News headlines</td><td>Alpaca News API</td><td>Apr to Nov 2026</td><td>Fresh post-publication test</td><td><span class="status st-done">Done</span></td></tr>
-            <tr><td>News headlines</td><td>FNSPID (Nasdaq file)</td><td>Oct 2021 to Dec 2023</td><td>Replicating the paper</td><td><span class="status st-run">Downloading</span></td></tr>
+            <tr><td>News headlines</td><td>FNSPID (Nasdaq file)</td><td>Oct 2021 to Dec 2023</td><td>Replicating the paper</td><td><span class="status st-plan">Future work</span></td></tr>
             <tr><td>Daily prices</td><td>Alpaca Market Data (SIP feed)</td><td>Mar to Nov 2026, 6,030 tickers</td><td>Returns, liquidity, shorting</td><td><span class="status st-done">Done (2026)</span></td></tr>
             <tr><td>FF3, FF5, momentum, reversal</td><td>Ken French Data Library</td><td>to Sep 2026</td><td>Factor-adjusted alpha</td><td><span class="status st-done">Done</span></td></tr>
             <tr><td>q5 factors</td><td>global-q.org</td><td>to Dec 2025</td><td>q-factor alpha</td><td><span class="status st-done">Done</span></td></tr>
             <tr><td>VIX</td><td>FRED</td><td>to Nov 18, 2026</td><td>Calm vs. stressed markets</td><td><span class="status st-done">Done</span></td></tr>
-            <tr><td>Earnings and shares</td><td>SEC EDGAR</td><td>Both windows</td><td>Earnings surprises, firm size</td><td><span class="status st-plan">Planned</span></td></tr>
-            <tr><td>LLM scores</td><td>Gemma 3 on Google Colab</td><td>Both windows</td><td>The trading signal</td><td><span class="status st-plan">Planned</span></td></tr>
+            <tr><td>Quarterly EPS</td><td>SEC EDGAR (XBRL frames)</td><td>2025 and 2026, Q2 and Q3</td><td>Earnings surprise test</td><td><span class="status st-done">Done</span></td></tr>
+            <tr><td>LLM scores</td><td>Gemma 3 on my Mac (Ollama)</td><td>Apr to Nov 2026</td><td>The trading signal</td><td><span class="status st-done">Done</span></td></tr>
           </tbody>
         </table>
       </div></div>
@@ -590,6 +601,7 @@ footer a{color:var(--text)}
         <a href="https://github.com/anay-a-joshi/llm-news-alpha/blob/main/code/alpaca_price_pull.py" target="_blank" rel="noopener">alpaca_price_pull.py</a>
         <a href="https://github.com/anay-a-joshi/llm-news-alpha/blob/main/code/fnspid_filter.py" target="_blank" rel="noopener">fnspid_filter.py</a>
         <a href="https://github.com/anay-a-joshi/llm-news-alpha/blob/main/code/factor_data_pull.py" target="_blank" rel="noopener">factor_data_pull.py</a>
+        <a href="https://github.com/anay-a-joshi/llm-news-alpha/tree/main/analysis" target="_blank" rel="noopener">analysis/ (full pipeline)</a>
       </div>
     </section>
 
@@ -597,7 +609,7 @@ footer a{color:var(--text)}
     <section aria-labelledby="h-prompt">
       <div class="sec-intro">
         <div><div class="kicker">Same question, every headline</div><h2 id="h-prompt">The exact prompt</h2></div>
-        <p>We're using the paper's prompt word for word. So, if our results differ, it's because of the data or the model, not because we asked differently.</p>
+        <p>I used the paper's prompt word for word. So, when my results differ, it's because of the data or the model, not because we asked differently.</p>
       </div>
       <pre class="prompt">Forget all your previous instructions. Pretend you are a financial expert. You are a financial expert with stock recommendation experience. Answer <span class="k">"YES"</span> if good news, <span class="k">"NO"</span> if bad news, or <span class="k">"UNKNOWN"</span> if uncertain in the first line. Then elaborate with one short and concise sentence on the next line. Is this headline good or bad for the stock price of <span class="ph">{company_name}</span> in the short term?
 Headline: <span class="ph">{headline}</span></pre>
@@ -655,8 +667,8 @@ Headline: <span class="ph">{headline}</span></pre>
   <div class="wrap">
     <div class="pdf-head">
       <div class="kicker">Final report</div>
-      <h1>Coming December 15</h1>
-      <p>Finally, all the results in one place: the replication, the 2026 test, the model-size ladder, and every robustness check. Around 15 pages, with our full code in the appendix.</p>
+      <h1>Can ChatGPT Still Beat the Market?</h1>
+      <p>Finally, all the results in one place: the 2026 test, the model-size ladder, the factor alphas, and every robustness check in our guideline. About 15 pages, with our full code in the appendix...</p>
     </div>
     <!-- So, to publish: upload the final PDF as report/MGT6078_Group5_Final_Report.pdf -->
     <div id="reportHolder">
@@ -748,8 +760,8 @@ Headline: <span class="ph">{headline}</span></pre>
 
 // let's do now the team list: me first, then everyone else by last name
 (function(){
-  const groupFive = ['Anay A. Joshi','Eriore Adeoluwa','Immanuella Akumabor','Himanshu Bhatt','Dikshita Chalke','Adeola H Fasola','Qianye Lin'];
-  const memberRoles = {'Anay A. Joshi':'Data pipeline and website'};
+  const groupFive = ['Anay Abhijit Joshi','Eriore Adeoluwa','Immanuella Akumabor','Himanshu Bhatt','Dikshita Chalke','Adeola H Fasola','Qianye Lin'];
+  const memberRoles = {'Anay Abhijit Joshi':'Built the data pipeline, model scoring, analysis, report and website'};
   const teamGrid = document.getElementById('teamGrid');
   groupFive.forEach(fullName => {
     const nameParts = fullName.split(' ');

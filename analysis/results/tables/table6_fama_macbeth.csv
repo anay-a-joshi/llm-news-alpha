@@ -1,0 +1,16 @@
+specification,variable,coef_bps,t_stat
+Score Only,const,-1.4375016767588304,-0.21934559722631775
+Score Only,score_g4b,1.0725968079621853,0.39051265053373957
+Score Only,avg_r_squared,0.00938783762305396,
+Score Only,days,142.0,
+Score + Controls,const,-15.981754425077698,-0.650411592586645
+Score + Controls,score_g4b,0.7809773635118191,0.27382823282382657
+Score + Controls,log_dollar_volume,0.03311187029700213,0.02210129326097638
+Score + Controls,log_price,3.3653261658234106,1.0150707203560763
+Score + Controls,avg_r_squared,0.03745282050320507,
+Score + Controls,days,142.0,
+Horse Race With Baselines,const,-1.4419849785257073,-0.21951264974992352
+Horse Race With Baselines,score_g4b,0.08079369129285802,0.026780465185674594
+Horse Race With Baselines,score_lm,7.1725793076629625,1.2660804518148099
+Horse Race With Baselines,avg_r_squared,0.019115190338533646,
+Horse Race With Baselines,days,142.0,
