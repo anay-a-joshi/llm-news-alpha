@@ -172,7 +172,24 @@ I wanted anyone to be able to rebuild the dataset, so I only used free sources:
 - SEC EDGAR
 - Google's open Gemma 3 models, run locally with Ollama
 
-The raw news and price files aren't committed: they're larger than GitHub's 100 MB limit, and the news text belongs to its provider. The scripts in `code/` rebuild them.
+---
+
+## What's not in this repo, and why
+
+So, a few files from my project folder are deliberately left off GitHub. Nothing is missing from the analysis: every table, chart and number in the report is here, and every file below can be rebuilt with the scripts in this repo.
+
+| File or folder | Size | Why it's not here | How to rebuild it |
+|---|---|---|---|
+| `alpaca_news_output/` (raw news and panel) | about 120 MB per file | Over GitHub's 100 MB file limit, and the headline text belongs to the news provider | `python code/alpaca_news_pull.py --start 2026-04-01 --end 2026-11-18` |
+| `price_data_output/` (daily prices, asset list) | 172 MB | Over GitHub's 100 MB file limit | `python code/alpaca_price_pull.py --panels alpaca_news_output/alpaca_news_panel.csv --start 2026-03-15 --end 2026-11-18 --label 2026` |
+| `All_external.csv` (FNSPID news archive) | 5.73 GB | Far over the limit, and only needed for the 2021 to 2023 replication (future work) | Download from FNSPID on Hugging Face, then `python code/fnspid_filter.py` |
+| `analysis/results/eligible_headlines.csv` | large | Contains the headline text | `python main.py --stage sample` |
+| `analysis/results/llm_scores_gemma3_*.csv` | small | The model replies quote the headlines, and they only make sense next to them | `python main.py --stage score --model gemma3:4b` (and 1b, 12b) |
+| `analysis/results/baseline_scores.csv`, `edgar_cache/` | small | Intermediate files, rebuilt in seconds | `python main.py --stage baseline` and `--stage earnings` |
+| `newsenv/` | large | My Mac's Python environment; it won't work on another computer | `python -m venv newsenv` and `pip install -r analysis/requirements.txt` |
+| Course PDFs (the paper, the project guideline) | small | Not ours to share; the paper is free on [arXiv](https://arxiv.org/abs/2304.07619) | Not needed to run anything |
+
+The small public factor and VIX files **are** included in `factor_data_output/`, since they come from free public sources.
 
 ---
 
