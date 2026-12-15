@@ -183,6 +183,9 @@ td{color:#c3cbe6}
 .prompt .k{color:var(--green)}
 
 /* ---------- Terminal shots ---------- */
+.pdfscroll{height:min(84vh,1150px);overflow-y:auto;background:#1a1f2b;border:1px solid var(--line);border-radius:22px;padding:22px 18px;scroll-behavior:smooth}
+.pdfscroll canvas{display:block;width:100%;max-width:920px;height:auto;margin:0 auto 18px;background:#fff;border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.pdfbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 12px;color:var(--muted);font:500 .9rem var(--mono)}
 .shots{display:grid;gap:22px}
 .shots.two{grid-template-columns:repeat(2,1fr)}
 @media (max-width:860px){.shots.two{grid-template-columns:1fr}}
@@ -723,6 +726,7 @@ Headline: <span class="ph">{headline}</span></pre>
 
 <dialog class="zoom" id="zoom"><form method="dialog"><button>Close</button></form><img id="zoomImg" alt=""></dialog>
 
+<script src="assets/js/pdf.min.js"></script>
 <script>
 // So, first the tabs: each one has its own link (#overview, #slides, #report)
 (function(){
@@ -922,13 +926,50 @@ Headline: <span class="ph">{headline}</span></pre>
 
 // Finally, the PDFs show up automatically once uploaded, plus the countdown and zoom
 (function(){
+  // So, the report is drawn page by page with PDF.js, so it reads full width in every browser (Safari included)
+  function drawPdfPages(pdfPath, pageBox, pageCounter){
+    if(!window.pdfjsLib) return Promise.reject(new Error('pdf.js missing'));
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'assets/js/pdf.worker.min.js';
+    return pdfjsLib.getDocument(pdfPath).promise.then(reportDoc => {
+      pageCounter.textContent = reportDoc.numPages + ' pages';
+      const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+      const lazyPainter = new IntersectionObserver(seenEntries => {
+        seenEntries.forEach(seenEntry => {
+          if(!seenEntry.isIntersecting) return;
+          const pageCanvas = seenEntry.target; lazyPainter.unobserve(pageCanvas);
+          reportDoc.getPage(Number(pageCanvas.dataset.page)).then(reportPage => {
+            const baseView = reportPage.getViewport({scale:1});
+            const fitScale = Math.min(pageBox.clientWidth - 36, 920) / baseView.width * pixelRatio;
+            const sharpView = reportPage.getViewport({scale:fitScale});
+            pageCanvas.width = sharpView.width; pageCanvas.height = sharpView.height;
+            reportPage.render({canvasContext:pageCanvas.getContext('2d'), viewport:sharpView});
+          });
+        });
+      }, {root:pageBox, rootMargin:'800px 0px'});
+      for(let pageNumber = 1; pageNumber <= reportDoc.numPages; pageNumber++){
+        const pageCanvas = document.createElement('canvas');
+        pageCanvas.dataset.page = pageNumber; pageCanvas.width = 850; pageCanvas.height = 1100;
+        pageCanvas.setAttribute('aria-label', 'Report page ' + pageNumber);
+        pageBox.appendChild(pageCanvas); lazyPainter.observe(pageCanvas);
+      }
+      pageBox.addEventListener('scroll', () => {
+        const pageHeight = pageBox.scrollHeight / reportDoc.numPages;
+        pageCounter.textContent = 'Page ' + Math.min(reportDoc.numPages, Math.floor(pageBox.scrollTop / pageHeight) + 1) + ' of ' + reportDoc.numPages;
+      }, {passive:true});
+    });
+  }
   function embedIfPresent(pdfPath, holderId, viewerTitle, buttonText){
     fetch(pdfPath, {method:'HEAD'}).then(reply => {
       if(!reply.ok) return;
-      document.getElementById(holderId).innerHTML =
-        '<div class="viewer"><iframe src="' + pdfPath + '" title="' + viewerTitle + '"></iframe></div>' +
-        '<div class="cta-row"><a class="btn btn-main" href="' + pdfPath + '" download>' + buttonText + '</a>' +
+      const buttonsHtml = '<div class="cta-row"><a class="btn btn-main" href="' + pdfPath + '" download>' + buttonText + '</a>' +
         '<a class="btn btn-ghost" href="' + pdfPath + '" target="_blank" rel="noopener">Open in a new tab</a></div>';
+      const holderBox = document.getElementById(holderId);
+      holderBox.innerHTML = '<div class="pdfbar"><span>' + viewerTitle + '</span><span id="' + holderId + 'Count">Loading...</span></div>' +
+        '<div class="pdfscroll" id="' + holderId + 'Pages" role="document" aria-label="' + viewerTitle + '"></div>' + buttonsHtml;
+      drawPdfPages(pdfPath, document.getElementById(holderId + 'Pages'), document.getElementById(holderId + 'Count')).catch(() => {
+        // Finally, if PDF.js can't load, fall back to the browser's own viewer at page width
+        holderBox.innerHTML = '<div class="viewer"><iframe src="' + pdfPath + '#view=FitH" title="' + viewerTitle + '"></iframe></div>' + buttonsHtml;
+      });
     }).catch(() => {});
   }
   // So, the slides are always live as HTML; the PDF only adds a download button when it exists
